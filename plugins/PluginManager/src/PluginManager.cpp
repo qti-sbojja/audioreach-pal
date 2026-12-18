@@ -266,7 +266,7 @@ void PluginManager::startElement(void* userData, const char* name, const char** 
     if (strcmp(name, "stream") == 0 || strcmp(name, "session") == 0
             || strcmp(name, "device") == 0 || strcmp(name, "config") == 0)
     {
-        pm_item_t item;
+        pm_item_t item{};
         // std::string stream;
         PAL_DBG(LOG_TAG, "enter");
 
