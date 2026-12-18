@@ -5056,6 +5056,11 @@ void ResourceManager::deinit()
 {
     card_status_t state = CARD_STATUS_NONE;
 
+#ifndef SOUND_TRIGGER_FEATURES_DISABLED
+    /* init() starts the voice UI deferred switch thread, stop it here */
+    STUtilsDeinit();
+#endif
+
     mixerClosed = true;
     /* the event thread still uses the mixers until it has seen mixerClosed */
     if (mixerEventTread.joinable()) {
